@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grille Amicale — Ligue F1 26</title>
+<meta name="claude:search" content="Page d'accueil d'une ligue amicale de F1 26 entre potes : calendrier de saison, règlement, format des courses et lien pour rejoindre le Discord. Style piste de nuit, rouge course et asphalte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#13161c;
+    --bg-soft:#1b1f28;
+    --line:#2b303b;
+    --ink:#e9ebf0;
+    --ink-dim:#9aa1af;
+    --red:#e6352f;
+    --gold:#d7a63c;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f2f1ec;
+      --bg-soft:#e7e5dc;
+      --line:#d4d1c6;
+      --ink:#17191d;
+      --ink-dim:#5a5d64;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#13161c; --bg-soft:#1b1f28; --line:#2b303b; --ink:#e9ebf0; --ink-dim:#9aa1af;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    line-height:1.55;
+  }
+  h1,h2,h3{font-family:'Oswald',system-ui,sans-serif; margin:0; letter-spacing:0.2px;}
+  a{color:inherit;}
+  .wrap{max-width:900px; margin:0 auto; padding:0 24px;}
+
+  header.hero{
+    position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+    padding:72px 0 56px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,0.025) 38px 40px),
+      var(--bg);
+  }
+  .kicker{color:var(--red); font-weight:600; font-size:0.95rem; margin-bottom:14px;}
+  .hero h1{font-size:clamp(2.4rem, 6vw, 4.2rem); font-weight:700; line-height:1.02;}
+  .hero h1 span{color:var(--red);}
+  .hero p.lede{max-width:46ch; color:var(--ink-dim); font-size:1.08rem; margin-top:18px;}
+  .hero-meta{display:flex; gap:28px; flex-wrap:wrap; margin-top:36px;}
+  .hero-meta div{border-left:2px solid var(--red); padding-left:12px;}
+  .hero-meta .num{font-family:'Oswald',sans-serif; font-size:1.5rem; font-weight:600;}
+  .hero-meta .lbl{color:var(--ink-dim); font-size:0.9rem;}
+
+  section{padding:56px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  h2{font-size:1.7rem; font-weight:600; margin-bottom:22px;}
+
+  .format-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:22px;}
+  .format-card{background:var(--bg-soft); border:1px solid var(--line); padding:20px;}
+  .format-card h3{font-size:1.05rem; font-weight:600; margin-bottom:8px; color:var(--gold);}
+  .format-card p{color:var(--ink-dim); margin:0; font-size:0.95rem;}
+
+  table{width:100%; border-collapse:collapse; font-size:0.95rem;}
+  caption{text-align:left; color:var(--ink-dim); margin-bottom:10px; font-size:0.9rem;}
+  th,td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line);}
+  th{color:var(--ink-dim); font-weight:500; font-size:0.85rem;}
+  tr.done td{color:var(--ink-dim);}
+  td.round{color:var(--red); font-family:'Oswald',sans-serif; font-weight:600; width:2.2em;}
+
+  ol.rules{padding-left:0; list-style:none; margin:0; counter-reset:rule;}
+  ol.rules li{counter-increment:rule; position:relative; padding-left:42px; margin-bottom:16px;}
+  ol.rules li::before{
+    content:counter(rule); position:absolute; left:0; top:0;
+    font-family:'Oswald',sans-serif; font-weight:700; color:var(--red); font-size:1.1rem;
+  }
+  ol.rules b{color:var(--ink);}
+  ol.rules span.desc{color:var(--ink-dim); display:block; margin-top:2px;}
+
+  .join{background:var(--bg-soft); border:1px solid var(--line); padding:32px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between;}
+  .join p{margin:0; color:var(--ink-dim); max-width:40ch;}
+  .btn{display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-family:'Oswald',sans-serif; font-weight:600; padding:13px 26px; letter-spacing:0.3px;}
+  .btn:hover{filter:brightness(1.08);}
+
+  footer{padding:28px 0 48px; color:var(--ink-dim); font-size:0.85rem;}
+
+  @media (max-width:560px){
+    .join{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Saison 1 — F1 26</div>
+    <h1>La grille se forme<br><span>le vendredi soir.</span></h1>
+    <p class="lede">Une ligue entre potes, dix courses, un classement, et surtout zéro excuse pour l'accrochage au premier virage.</p>
+    <div class="hero-meta">
+      <div><div class="num">10</div><div class="lbl">manches</div></div>
+      <div><div class="num">16</div><div class="lbl">pilotes max</div></div>
+      <div><div class="num">20h30</div><div class="lbl">départ, le vendredi</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Format des courses</h2>
+    <div class="format-grid">
+      <div class="format-card">
+        <h3>Qualif courte</h3>
+        <p>Une séance de 10 minutes, pneus au choix, grille établie sur le meilleur tour.</p>
+      </div>
+      <div class="format-card">
+        <h3>Distance 35%</h3>
+        <p>Course principale à 35% de la distance réelle, avec arrêt obligatoire si la pluie ne s'en mêle pas.</p>
+      </div>
+      <div class="format-card">
+        <h3>Dégâts réduits</h3>
+        <p>Dommages mécaniques activés, dommages visuels seulement — on reste amicaux, pas suicidaires.</p>
+      </div>
+      <div class="format-card">
+        <h3>Points doublés au sprint</h3>
+        <p>Une manche sur trois ajoute une course sprint le samedi, points comptés à part.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Calendrier</h2>
+    <table>
+      <caption>Trois manches disputées, sept à venir.</caption>
+      <thead>
+        <tr><th>Manche</th><th>Circuit</th><th>Date</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        <tr class="done"><td class="round">01</td><td>Bahreïn</td><td>7 nov.</td><td>Disputée</td></tr>
+        <tr class="done"><td class="round">02</td><td>Djeddah</td><td>14 nov.</td><td>Disputée</td></tr>
+        <tr class="done"><td class="round">03</td><td>Melbourne</td><td>21 nov.</td><td>Disputée</td></tr>
+        <tr><td class="round">04</td><td>Suzuka</td><td>19 déc.</td><td>À venir</td></tr>
+        <tr><td class="round">05</td><td>Shanghai</td><td>9 janv.</td><td>À venir</td></tr>
+        <tr><td class="round">06</td><td>Miami</td><td>23 janv.</td><td>À venir</td></tr>
+        <tr><td class="round">07</td><td>Imola</td><td>6 févr.</td><td>À venir</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Classement provisoire</h2>
+    <table>
+      <caption>Top 5 après trois manches — système 25-18-15-12-10...</caption>
+      <thead>
+        <tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Points</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Mika</td><td>Red Bull</td><td>68</td></tr>
+        <tr><td>2</td><td>Alex</td><td>McLaren</td><td>61</td></tr>
+        <tr><td>3</td><td>Sam</td><td>Ferrari</td><td>54</td></tr>
+        <tr><td>4</td><td>Théo</td><td>Mercedes</td><td>47</td></tr>
+        <tr><td>5</td><td>Léa</td><td>Aston Martin</td><td>39</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Règlement en bref</h2>
+    <ol class="rules">
+      <li><b>Pas de contact volontaire.</b><span class="desc">Un incident, ça arrive. Un torpillage dans le dernier virage, ça se discute après la course.</span></li>
+      <li><b>Assists libres, triche interdite.</b><span class="desc">ABS, TC et racing line sont permis. Tout ce qui sent le setup truqué ou le raccourci de piste ne l'est pas.</span></li>
+      <li><b>Absence = DNS.</b><span class="desc">Prévenez sur Discord avant le départ ; un no-show sans message compte comme abandon avec zéro point.</span></li>
+      <li><b>Le meilleur résultat compte double une fois.</b><span class="desc">Chaque pilote peut retirer sa pire manche du classement final de la saison.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap join">
+    <div>
+      <h2 style="margin-bottom:8px;">Envie de rouler avec nous ?</h2>
+      <p>Il reste des places sur la grille. Rejoignez le Discord pour confirmer votre inscription et récupérer le setup de la ligue.</p>
+    </div>
+    <a class="btn" href="#">Rejoindre le Discord</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Ligue amicale F1 26 — gérée par des pilotes, pour des pilotes.</div>
+</footer>
+
+</body>
+</html>
